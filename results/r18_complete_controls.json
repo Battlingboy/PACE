@@ -1,0 +1,135 @@
+{
+  "experiment": "e2e_count_controls_nezha_isolation_and_atomic_online_wal_audit",
+  "driver_sha256": {
+    "r18_complete_controls.py": "cc7c0a14c28e69a331a0a4413fd279a9d97f8dc3b3c6e091f4f938c003a29b6d"
+  },
+  "engine_sha256": {
+    "online_atomic_epochs.py": "74246710a4cd1f5800a0071f414e564535549efc3a3f41a6cc6a676ab4f5f0e6"
+  },
+  "e2e_sqlite_and_duckdb_count": {
+    "caml": {
+      "alerts": 48,
+      "total_pairs_Z": 15853979660,
+      "post_probe_exact_ms": {
+        "always_decode_ms": 10.19,
+        "delta_b_ms": 0.273,
+        "delta_f_ms": 0.259
+      },
+      "e2e_sqlite_c11_ms": {
+        "always_decode_ms": 14.13,
+        "delta_b_ms": 4.67,
+        "delta_f_ms": 4.67,
+        "probe_and_compile_only_ms": 4.64,
+        "e2e_speedup_always_over_delta_f": 3.03
+      },
+      "duckdb_1t_2gb_count_ms": {
+        "gifted_buckets_sum_ms": 181.59,
+        "raw_unbucketed_count_ms": null,
+        "gifted_duck_over_e2e_dir_ratio": 38.9
+      }
+    },
+    "cptc": {
+      "alerts": 512,
+      "total_pairs_Z": 1376521,
+      "post_probe_exact_ms": {
+        "always_decode_ms": 0.997,
+        "delta_b_ms": 0.42,
+        "delta_f_ms": 0.42
+      },
+      "e2e_sqlite_c11_ms": {
+        "always_decode_ms": 6.05,
+        "delta_b_ms": 5.5,
+        "delta_f_ms": 5.5,
+        "probe_and_compile_only_ms": 5.29,
+        "e2e_speedup_always_over_delta_f": 1.1
+      },
+      "duckdb_1t_2gb_count_ms": {
+        "gifted_buckets_sum_ms": 1366.62,
+        "raw_unbucketed_count_ms": 1343.84,
+        "gifted_duck_over_e2e_dir_ratio": 248.5
+      }
+    },
+    "nezha": {
+      "alerts": 256,
+      "total_pairs_Z": 47467080,
+      "post_probe_exact_ms": {
+        "always_decode_ms": 1.523,
+        "delta_b_ms": 1.11,
+        "delta_f_ms": 1.109
+      },
+      "e2e_sqlite_c11_ms": {
+        "always_decode_ms": 4.82,
+        "delta_b_ms": 4.42,
+        "delta_f_ms": 4.41,
+        "probe_and_compile_only_ms": 3.58,
+        "e2e_speedup_always_over_delta_f": 1.09
+      },
+      "duckdb_1t_2gb_count_ms": {
+        "gifted_buckets_sum_ms": 729.77,
+        "raw_unbucketed_count_ms": 1965.62,
+        "gifted_duck_over_e2e_dir_ratio": 165.5
+      }
+    },
+    "mta": {
+      "alerts": 48,
+      "total_pairs_Z": 481647,
+      "post_probe_exact_ms": {
+        "always_decode_ms": 0.391,
+        "delta_b_ms": 0.282,
+        "delta_f_ms": 0.277
+      },
+      "e2e_sqlite_c11_ms": {
+        "always_decode_ms": 0.85,
+        "delta_b_ms": 0.75,
+        "delta_f_ms": 0.75,
+        "probe_and_compile_only_ms": 0.67,
+        "e2e_speedup_always_over_delta_f": 1.13
+      },
+      "duckdb_1t_2gb_count_ms": {
+        "gifted_buckets_sum_ms": 119.8,
+        "raw_unbucketed_count_ms": 115.12,
+        "gifted_duck_over_e2e_dir_ratio": 159.7
+      }
+    }
+  },
+  "nezha_and_gifted_duckdb": {
+    "nezha_3way_bucketed_disk_ms": {
+      "hint_raw": 18.62,
+      "hint_bkt": 1.09,
+      "lit_raw": 18.78,
+      "lit_bkt": 1.23,
+      "zm_bkt": 9.71,
+      "zmswp_bkt": 8.81,
+      "directory": 8.87
+    },
+    "duckdb_gifted_buckets_p1c2_ms": {
+      "caml": 390.25,
+      "nezha": 1193.62
+    }
+  },
+  "atomic_online_wal": {
+    "sigkill_30_atomic_online_matrix": {
+      "pre_commit_atomic_online_full": {
+        "trials": 10,
+        "passed": 10,
+        "median_recovery_ms": 4.18
+      },
+      "post_commit_atomic_online_full": {
+        "trials": 10,
+        "passed": 10,
+        "median_recovery_ms": 4.5
+      },
+      "mid_gc_pinned_reader_atomic_online_full": {
+        "trials": 10,
+        "passed": 10,
+        "median_recovery_ms": 4.15
+      }
+    },
+    "total_sigkill_trials_passed": 30,
+    "concurrent_wal_snapshot_audit": {
+      "reader_processes": 4,
+      "concurrent_reads_verified": 480,
+      "torn_snapshot_anomalies": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dataset": "Nezha Online Boutique (ESEC/FSE 2023, real Kubernetes fault-injection windows)",
+  "distinct_log_buckets": 1879,
+  "evidence_rows_sha256": "2769bea7a2327a55de3ac4050baf9f8dffdcc030bc549c57309dee82dfe7b8eb",
+  "log_dup_factor": 53.8547,
+  "n_alerts": 256,
+  "n_logs": 101193,
+  "n_spans": 94024,
+  "total_rows": 195473,
+  "windows": [
+    "03_53",
+    "04_02",
+    "04_27",
+    "04_52"
+  ]
+}

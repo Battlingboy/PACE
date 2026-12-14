@@ -1,0 +1,194 @@
+{
+  "experiment": "parquet_row_group_metadata_portability",
+  "duckdb_version": "1.5.6",
+  "driver_sha256": {
+    "r19_parquet_portability.py": "d2b50fc4bcda5a59604007f7a5753c0f516fedff586c000b1c7aff683177de6e"
+  },
+  "guardrails": {
+    "row_count_field": "row_group_num_rows (verified == num_values)",
+    "null_check": "stats_null_count == 0 across h, p, port, t, id",
+    "exact_minmax_check": "min_is_exact AND max_is_exact across h, p, port, t, id",
+    "type_and_order": "INT64 microsecond timestamps sorted by (h, p, port, t, id); within-row-group (t, id) monotonicity verified",
+    "oracle": "full timestamp-decode oracle across P_1, COUNT(*), C_1 x P_2, and L_in"
+  },
+  "total_alerts_verified": 864,
+  "total_oracle_mismatches": 0,
+  "cohorts": {
+    "caml": {
+      "event_rows": 24822,
+      "parquet_bytes": 217382,
+      "row_group_size_target": 2048,
+      "total_row_groups": 13,
+      "single_key_row_groups": 12,
+      "multi_key_boundary_row_groups": 1,
+      "footer_invariants_verified": true,
+      "monotonicity_verified": true,
+      "verification": {
+        "alerts_verified": 48,
+        "total_pairs_Z": 15853979660,
+        "candidate_row_groups": 576,
+        "homogeneous_candidate_row_groups": 528,
+        "candidate_rows": 1093152,
+        "certified_row_groups": {
+          "count": 432,
+          "p1": 432,
+          "c1_p2": 48,
+          "l_in": 432
+        },
+        "certified_rows": {
+          "count": 884736,
+          "p1": 884736,
+          "c1_p2": 98304,
+          "l_in": 884736
+        },
+        "certified_row_pct": {
+          "count": 80.9,
+          "p1": 80.9,
+          "c1_p2": 9.0,
+          "l_in": 80.9
+        },
+        "oracle_mismatches": 0
+      },
+      "count_benchmark_ms": {
+        "parquet_metadata_read_ms": 1.28,
+        "duckdb_native_parquet_ms": 245.23,
+        "certified_warm_footer_ms": 280.89,
+        "certified_with_footer_read_ms": 283.0,
+        "speedup_warm_over_duckdb": 0.87,
+        "speedup_cold_over_duckdb": 0.87
+      }
+    },
+    "cptc": {
+      "event_rows": 298544,
+      "parquet_bytes": 2922176,
+      "row_group_size_target": 2048,
+      "total_row_groups": 146,
+      "single_key_row_groups": 96,
+      "multi_key_boundary_row_groups": 50,
+      "footer_invariants_verified": true,
+      "monotonicity_verified": true,
+      "verification": {
+        "alerts_verified": 512,
+        "total_pairs_Z": 1376521,
+        "candidate_row_groups": 407,
+        "homogeneous_candidate_row_groups": 81,
+        "candidate_rows": 833536,
+        "certified_row_groups": {
+          "count": 66,
+          "p1": 66,
+          "c1_p2": 66,
+          "l_in": 66
+        },
+        "certified_rows": {
+          "count": 135168,
+          "p1": 135168,
+          "c1_p2": 135168,
+          "l_in": 135168
+        },
+        "certified_row_pct": {
+          "count": 16.2,
+          "p1": 16.2,
+          "c1_p2": 16.2,
+          "l_in": 16.2
+        },
+        "oracle_mismatches": 0
+      },
+      "count_benchmark_ms": {
+        "parquet_metadata_read_ms": 7.08,
+        "duckdb_native_parquet_ms": 2154.98,
+        "certified_warm_footer_ms": 1631.09,
+        "certified_with_footer_read_ms": 1638.52,
+        "speedup_warm_over_duckdb": 1.32,
+        "speedup_cold_over_duckdb": 1.32
+      }
+    },
+    "nezha": {
+      "event_rows": 94024,
+      "parquet_bytes": 885091,
+      "row_group_size_target": 2048,
+      "total_row_groups": 46,
+      "single_key_row_groups": 39,
+      "multi_key_boundary_row_groups": 7,
+      "footer_invariants_verified": true,
+      "monotonicity_verified": true,
+      "verification": {
+        "alerts_verified": 256,
+        "total_pairs_Z": 47467080,
+        "candidate_row_groups": 570,
+        "homogeneous_candidate_row_groups": 120,
+        "candidate_rows": 1167360,
+        "certified_row_groups": {
+          "count": 0,
+          "p1": 0,
+          "c1_p2": 0,
+          "l_in": 0
+        },
+        "certified_rows": {
+          "count": 0,
+          "p1": 0,
+          "c1_p2": 0,
+          "l_in": 0
+        },
+        "certified_row_pct": {
+          "count": 0.0,
+          "p1": 0.0,
+          "c1_p2": 0.0,
+          "l_in": 0.0
+        },
+        "oracle_mismatches": 0
+      },
+      "count_benchmark_ms": {
+        "parquet_metadata_read_ms": 2.73,
+        "duckdb_native_parquet_ms": 934.36,
+        "certified_warm_footer_ms": 1502.0,
+        "certified_with_footer_read_ms": 1504.44,
+        "speedup_warm_over_duckdb": 0.62,
+        "speedup_cold_over_duckdb": 0.62
+      }
+    },
+    "mta": {
+      "event_rows": 16858,
+      "parquet_bytes": 155592,
+      "row_group_size_target": 2048,
+      "total_row_groups": 9,
+      "single_key_row_groups": 2,
+      "multi_key_boundary_row_groups": 7,
+      "footer_invariants_verified": true,
+      "monotonicity_verified": true,
+      "verification": {
+        "alerts_verified": 48,
+        "total_pairs_Z": 481647,
+        "candidate_row_groups": 51,
+        "homogeneous_candidate_row_groups": 8,
+        "candidate_rows": 95004,
+        "certified_row_groups": {
+          "count": 0,
+          "p1": 0,
+          "c1_p2": 0,
+          "l_in": 0
+        },
+        "certified_rows": {
+          "count": 0,
+          "p1": 0,
+          "c1_p2": 0,
+          "l_in": 0
+        },
+        "certified_row_pct": {
+          "count": 0.0,
+          "p1": 0.0,
+          "c1_p2": 0.0,
+          "l_in": 0.0
+        },
+        "oracle_mismatches": 0
+      },
+      "count_benchmark_ms": {
+        "parquet_metadata_read_ms": 1.13,
+        "duckdb_native_parquet_ms": 143.03,
+        "certified_warm_footer_ms": 172.58,
+        "certified_with_footer_read_ms": 174.06,
+        "speedup_warm_over_duckdb": 0.83,
+        "speedup_cold_over_duckdb": 0.82
+      }
+    }
+  }
+}

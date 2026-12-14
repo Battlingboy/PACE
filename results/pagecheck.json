@@ -1,0 +1,424 @@
+{
+  "experiment": "Parquet C++ direct page ranges, one batch per query, no decoded-column cache",
+  "python": "3.10.12",
+  "duckdb": "1.5.6",
+  "pyarrow": "17.0.0",
+  "build": {
+    "compiler": "x86_64-linux-gnu-g++-11 (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+    "standard": "c++17",
+    "wheel_libraries": [
+      "libparquet.so.1700",
+      "libarrow.so.1700"
+    ],
+    "legacy_string_abi": true
+  },
+  "affinity": [
+    4
+  ],
+  "rounds": 2,
+  "warmups": 1,
+  "bootstrap": "10000 paired whole-round resamples, ratio of medians, percentile 95% CI",
+  "file_layout": "PyArrow Zstd, 2048-row groups, indexed PLAIN INT64 timestamps in h p port t id order",
+  "digests": {
+    "r75_pages.cpp": "4880b95aa04d8dd18428b1cc0012081e88f3c77966f95764db97937a3c5ff891",
+    "r75_pages.py": "aadecb0546a8ad473130cd4ae8646de12b99a9c25fda30fb4e41d2841248c22c",
+    "r75_pages.so": "8dfb64598cda9a10d09f8232868be3a5ae3afbff4dd89582d7ab91eb4ea30585"
+  },
+  "cohorts": {
+    "selfcheck": {
+      "row_groups": 4,
+      "mixed_groups": 1,
+      "timestamp_column_bytes": 4614,
+      "parquet_bytes": 22021,
+      "parquet_sha256": "b0c613b31f7ec84e31f7197d935bb671488a9816de5ee855833f6b91117c830a",
+      "event_rows": 6146,
+      "alerts": 4,
+      "log_buckets": 7,
+      "window_us": 20,
+      "event_lookback_us": 3,
+      "slack_us": 0,
+      "pair_count": 9192,
+      "open_and_bucket_index_ms": 0.198365,
+      "page_count": 49,
+      "page_size_target_rows": 128,
+      "queries": {
+        "count": {
+          "median_ms": {
+            "full": {
+              "wall_ms": 0.405984,
+              "scan_ms": 0.3323095,
+              "cpp_ms": 0.3340125
+            },
+            "active": {
+              "wall_ms": 0.28161749999999997,
+              "scan_ms": 0.20649,
+              "cpp_ms": 0.208595
+            },
+            "projection": {
+              "wall_ms": 0.2561,
+              "scan_ms": 0.187282,
+              "cpp_ms": 0.1884505
+            },
+            "duckdb": {
+              "wall_ms": 3.8978605
+            }
+          },
+          "ratios": {
+            "full_over_projection": {
+              "wall_ms": {
+                "ratio": 1.5852557594689576,
+                "lo": 1.4947209892200382,
+                "hi": 1.6731568416192089
+              },
+              "scan_ms": {
+                "ratio": 1.774380346215867,
+                "lo": 1.6682190599396292,
+                "hi": 1.8785626626605445
+              },
+              "cpp_ms": {
+                "ratio": 1.7724150373705563,
+                "lo": 1.6658722618530029,
+                "hi": 1.876556941835696
+              }
+            },
+            "active_over_projection": {
+              "wall_ms": {
+                "ratio": 1.099638812963686,
+                "lo": 1.0274571972098923,
+                "hi": 1.1697206402955211
+              },
+              "scan_ms": {
+                "ratio": 1.102561911982999,
+                "lo": 1.0336621388529539,
+                "hi": 1.1701773132180868
+              },
+              "cpp_ms": {
+                "ratio": 1.1068954446923729,
+                "lo": 1.033880291782741,
+                "hi": 1.178265249373026
+              }
+            },
+            "duckdb_over_projection": {
+              "wall_ms": {
+                "ratio": 15.220072237407264,
+                "lo": 14.414106510697247,
+                "hi": 16.050186271401394
+              }
+            }
+          },
+          "diagnostics": {
+            "full": {
+              "candidate_visits": 43,
+              "certified_visits": 0,
+              "decoded_visits": 43,
+              "candidate_rows": 5378,
+              "certified_rows": 0,
+              "pages_touched": 43,
+              "pages_read": 43,
+              "rows_read": 5378,
+              "compressed_touched": 4077,
+              "compressed_read": 4077,
+              "indexed_pages": 49,
+              "mixed_pages_read": 0,
+              "key_bytes_read": 183,
+              "read_calls": 5,
+              "requested_bytes": 4077,
+              "decoder_pages": 43,
+              "compressed_saved": 0
+            },
+            "active": {
+              "candidate_visits": 43,
+              "certified_visits": 36,
+              "decoded_visits": 7,
+              "candidate_rows": 5378,
+              "certified_rows": 4482,
+              "pages_touched": 43,
+              "pages_read": 7,
+              "rows_read": 896,
+              "compressed_touched": 4077,
+              "compressed_read": 716,
+              "indexed_pages": 49,
+              "mixed_pages_read": 0,
+              "key_bytes_read": 183,
+              "read_calls": 7,
+              "requested_bytes": 716,
+              "decoder_pages": 7,
+              "compressed_saved": 3361
+            },
+            "projection": {
+              "candidate_visits": 43,
+              "certified_visits": 37,
+              "decoded_visits": 6,
+              "candidate_rows": 5378,
+              "certified_rows": 4610,
+              "pages_touched": 43,
+              "pages_read": 6,
+              "rows_read": 768,
+              "compressed_touched": 4077,
+              "compressed_read": 614,
+              "indexed_pages": 49,
+              "mixed_pages_read": 0,
+              "key_bytes_read": 183,
+              "read_calls": 6,
+              "requested_bytes": 614,
+              "decoder_pages": 6,
+              "compressed_saved": 3463
+            }
+          },
+          "rounds": {
+            "full": [
+              {
+                "wall_ms": 0.377148,
+                "scan_ms": 0.309488,
+                "cpp_ms": 0.310357
+              },
+              {
+                "wall_ms": 0.43482,
+                "scan_ms": 0.355131,
+                "cpp_ms": 0.357668
+              }
+            ],
+            "active": [
+              {
+                "wall_ms": 0.259248,
+                "scan_ms": 0.191765,
+                "cpp_ms": 0.192615
+              },
+              {
+                "wall_ms": 0.303987,
+                "scan_ms": 0.221215,
+                "cpp_ms": 0.224575
+              }
+            ],
+            "projection": [
+              {
+                "wall_ms": 0.25232,
+                "scan_ms": 0.18552,
+                "cpp_ms": 0.186303
+              },
+              {
+                "wall_ms": 0.25988,
+                "scan_ms": 0.189044,
+                "cpp_ms": 0.190598
+              }
+            ],
+            "duckdb": [
+              {
+                "wall_ms": 4.049783
+              },
+              {
+                "wall_ms": 3.745938
+              }
+            ]
+          },
+          "orders": [
+            [
+              "full",
+              "active",
+              "projection",
+              "duckdb"
+            ],
+            [
+              "active",
+              "projection",
+              "duckdb",
+              "full"
+            ]
+          ],
+          "reference_rows": 4,
+          "reference_sha256": "693060fd963511fd041e9b25b7504e1c3fa5c596262cbc006a3ae8f1cfc6bd02",
+          "results_checked": 12,
+          "mismatches": 0
+        },
+        "top": {
+          "median_ms": {
+            "full": {
+              "wall_ms": 0.436645,
+              "scan_ms": 0.3448055,
+              "cpp_ms": 0.34687650000000003
+            },
+            "active": {
+              "wall_ms": 0.2986815,
+              "scan_ms": 0.206706,
+              "cpp_ms": 0.20881450000000001
+            },
+            "projection": {
+              "wall_ms": 0.25646,
+              "scan_ms": 0.1696605,
+              "cpp_ms": 0.1711085
+            },
+            "duckdb": {
+              "wall_ms": 5.39621
+            }
+          },
+          "ratios": {
+            "full_over_projection": {
+              "wall_ms": {
+                "ratio": 1.7025851984714964,
+                "lo": 1.5974249611352493,
+                "hi": 1.803258920053425
+              },
+              "scan_ms": {
+                "ratio": 2.03232632227301,
+                "lo": 1.8667783853366344,
+                "hi": 2.203423146993959
+              },
+              "cpp_ms": {
+                "ratio": 2.0272312596977944,
+                "lo": 1.8613608741482297,
+                "hi": 2.1980214461947236
+              }
+            },
+            "active_over_projection": {
+              "wall_ms": {
+                "ratio": 1.1646319114091865,
+                "lo": 1.071040778092239,
+                "hi": 1.2542301087578707
+              },
+              "scan_ms": {
+                "ratio": 1.2183507652046293,
+                "lo": 1.1010512765500966,
+                "hi": 1.339581934988973
+              },
+              "cpp_ms": {
+                "ratio": 1.220363102943454,
+                "lo": 1.1001791381783201,
+                "hi": 1.3441117859176313
+              }
+            },
+            "duckdb_over_projection": {
+              "wall_ms": {
+                "ratio": 21.04113701941823,
+                "lo": 20.42690326273612,
+                "hi": 21.68274405070355
+              }
+            }
+          },
+          "diagnostics": {
+            "full": {
+              "candidate_visits": 43,
+              "certified_visits": 0,
+              "decoded_visits": 43,
+              "candidate_rows": 5378,
+              "certified_rows": 0,
+              "pages_touched": 43,
+              "pages_read": 43,
+              "rows_read": 5378,
+              "compressed_touched": 4077,
+              "compressed_read": 4077,
+              "indexed_pages": 49,
+              "mixed_pages_read": 0,
+              "key_bytes_read": 183,
+              "read_calls": 5,
+              "requested_bytes": 4077,
+              "decoder_pages": 43,
+              "compressed_saved": 0
+            },
+            "active": {
+              "candidate_visits": 43,
+              "certified_visits": 36,
+              "decoded_visits": 7,
+              "candidate_rows": 5378,
+              "certified_rows": 4482,
+              "pages_touched": 43,
+              "pages_read": 7,
+              "rows_read": 896,
+              "compressed_touched": 4077,
+              "compressed_read": 716,
+              "indexed_pages": 49,
+              "mixed_pages_read": 0,
+              "key_bytes_read": 183,
+              "read_calls": 7,
+              "requested_bytes": 716,
+              "decoder_pages": 7,
+              "compressed_saved": 3361
+            },
+            "projection": {
+              "candidate_visits": 43,
+              "certified_visits": 38,
+              "decoded_visits": 5,
+              "candidate_rows": 5378,
+              "certified_rows": 4738,
+              "pages_touched": 43,
+              "pages_read": 5,
+              "rows_read": 640,
+              "compressed_touched": 4077,
+              "compressed_read": 512,
+              "indexed_pages": 49,
+              "mixed_pages_read": 0,
+              "key_bytes_read": 183,
+              "read_calls": 5,
+              "requested_bytes": 512,
+              "decoder_pages": 5,
+              "compressed_saved": 3565
+            }
+          },
+          "rounds": {
+            "full": [
+              {
+                "wall_ms": 0.400746,
+                "scan_ms": 0.321939,
+                "cpp_ms": 0.323149
+              },
+              {
+                "wall_ms": 0.472544,
+                "scan_ms": 0.367672,
+                "cpp_ms": 0.370604
+              }
+            ],
+            "active": [
+              {
+                "wall_ms": 0.268692,
+                "scan_ms": 0.189884,
+                "cpp_ms": 0.191001
+              },
+              {
+                "wall_ms": 0.328671,
+                "scan_ms": 0.223528,
+                "cpp_ms": 0.226628
+              }
+            ],
+            "projection": [
+              {
+                "wall_ms": 0.25087,
+                "scan_ms": 0.172457,
+                "cpp_ms": 0.173609
+              },
+              {
+                "wall_ms": 0.26205,
+                "scan_ms": 0.166864,
+                "cpp_ms": 0.168608
+              }
+            ],
+            "duckdb": [
+              {
+                "wall_ms": 5.43955
+              },
+              {
+                "wall_ms": 5.35287
+              }
+            ]
+          },
+          "orders": [
+            [
+              "full",
+              "active",
+              "projection",
+              "duckdb"
+            ],
+            [
+              "active",
+              "projection",
+              "duckdb",
+              "full"
+            ]
+          ],
+          "reference_rows": 6,
+          "reference_sha256": "33a8103cc75cc456d36f8ca781dadb9cff6aa15ea5d19105ba31dea14fff756e",
+          "results_checked": 12,
+          "mismatches": 0
+        }
+      }
+    }
+  }
+}

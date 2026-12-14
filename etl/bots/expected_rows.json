@@ -1,0 +1,110 @@
+{
+  "later": {
+    "eve": {
+      "columns": [
+        "loc",
+        "t",
+        "type",
+        "src",
+        "sp",
+        "dst",
+        "dp",
+        "proto",
+        "flow",
+        "tx",
+        "method",
+        "uri",
+        "status",
+        "size",
+        "sid"
+      ],
+      "rows": 228,
+      "sha256": "ce2f7f2b024a2820d1bc224bdf04f3e648d80c89d045be0eb777adb762daa6ee"
+    },
+    "iis": {
+      "columns": [
+        "loc",
+        "t",
+        "src",
+        "dst",
+        "dp",
+        "method",
+        "uri",
+        "status"
+      ],
+      "rows": 214,
+      "sha256": "13bf2b6c5605f8a199374c80388ef3f3ae15ba28fa469f1512b1dcc00759bd2b"
+    },
+    "stream": {
+      "columns": [
+        "loc",
+        "start",
+        "end",
+        "src",
+        "sp",
+        "dst",
+        "dp",
+        "method",
+        "uri",
+        "status",
+        "size"
+      ],
+      "rows": 214,
+      "sha256": "4b7e15e2c2c030850b39f1abdd02efc437171731c0f2756cb5c419a8b40a2109"
+    }
+  },
+  "primary": {
+    "eve": {
+      "columns": [
+        "loc",
+        "t",
+        "type",
+        "src",
+        "sp",
+        "dst",
+        "dp",
+        "proto",
+        "flow",
+        "tx",
+        "method",
+        "uri",
+        "status",
+        "size",
+        "sid"
+      ],
+      "rows": 13495,
+      "sha256": "8e159253d77087ec29a86b5f91e274fe97e26165a935e40a6cf89c6be28fb25e"
+    },
+    "iis": {
+      "columns": [
+        "loc",
+        "t",
+        "src",
+        "dst",
+        "dp",
+        "method",
+        "uri",
+        "status"
+      ],
+      "rows": 22397,
+      "sha256": "743518770ffefacb0ba1575f47fcb85ebe03b4e5e07994bf3f6332cb36edbcd5"
+    },
+    "stream": {
+      "columns": [
+        "loc",
+        "start",
+        "end",
+        "src",
+        "sp",
+        "dst",
+        "dp",
+        "method",
+        "uri",
+        "status",
+        "size"
+      ],
+      "rows": 22467,
+      "sha256": "1c2df2b84165ec14e1fda526655f5ff817bb85bb4a005baa572c7c630b1c9b0c"
+    }
+  }
+}

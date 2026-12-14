@@ -1,0 +1,404 @@
+{
+  "experiment": "Parquet C++ reader, one batch per query, no decoded-column cache",
+  "python": "3.10.12",
+  "duckdb": "1.5.6",
+  "pyarrow": "17.0.0",
+  "build": {
+    "compiler": "x86_64-linux-gnu-g++-11 (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+    "standard": "c++17",
+    "wheel_libraries": [
+      "libparquet.so.1700",
+      "libarrow.so.1700"
+    ],
+    "legacy_string_abi": true
+  },
+  "affinity": [
+    7
+  ],
+  "rounds": 2,
+  "warmups": 1,
+  "bootstrap": "10000 paired whole-round resamples, ratio of medians, percentile 95% CI",
+  "file_layout": "DuckDB Snappy, target 2048 rows, h p port t id order",
+  "digests": {
+    "r75_parquet.cpp": "d736b62b4f2ad650b661dd906cb09d19a3f6a54875ff42b0947de01ea563a1ff",
+    "r75_parquet.py": "cdda41b3cb3f83e49adbe3bb32103117f1a9c1bdb5d5910de8d907704ef10236",
+    "r75_parquet.so": "cb88c86ec01882956b0954ab41660df625bfa874308e3f65056dad529cbdf29c",
+    "r19_parquet_portability.py": "d2b50fc4bcda5a59604007f7a5753c0f516fedff586c000b1c7aff683177de6e"
+  },
+  "cohorts": {
+    "selfcheck": {
+      "row_groups": 4,
+      "mixed_groups": 1,
+      "parquet_bytes": 27868,
+      "parquet_sha256": "381934a2f6a518f21ee8abd2c080ddf4eacacd45e95d1c90495d92b17a95a434",
+      "event_rows": 6146,
+      "alerts": 4,
+      "log_buckets": 7,
+      "window_us": 20,
+      "event_lookback_us": 3,
+      "slack_us": 0,
+      "pair_count": 9190,
+      "open_and_bucket_index_ms": 0.254282,
+      "queries": {
+        "count": {
+          "median_ms": {
+            "full": {
+              "wall_ms": 0.275725,
+              "scan_ms": 0.202745,
+              "cpp_ms": 0.2042515
+            },
+            "active": {
+              "wall_ms": 0.276203,
+              "scan_ms": 0.2030815,
+              "cpp_ms": 0.204662
+            },
+            "projection": {
+              "wall_ms": 0.2484925,
+              "scan_ms": 0.18011149999999998,
+              "cpp_ms": 0.1810615
+            },
+            "duckdb": {
+              "wall_ms": 3.663125
+            }
+          },
+          "ratios": {
+            "full_over_projection": {
+              "wall_ms": {
+                "ratio": 1.1095908327213095,
+                "lo": 1.0500995259690955,
+                "hi": 1.1668100896064422
+              },
+              "scan_ms": {
+                "ratio": 1.1256638249084596,
+                "lo": 1.069115667801441,
+                "hi": 1.1801907420837672
+              },
+              "cpp_ms": {
+                "ratio": 1.1280780287360925,
+                "lo": 1.0693025797619116,
+                "hi": 1.1845839697550724
+              }
+            },
+            "active_over_projection": {
+              "wall_ms": {
+                "ratio": 1.1115144320251114,
+                "lo": 1.0294555826886376,
+                "hi": 1.1904393478861564
+              },
+              "scan_ms": {
+                "ratio": 1.127532112052812,
+                "lo": 1.0441261295904634,
+                "hi": 1.2079568567362273
+              },
+              "cpp_ms": {
+                "ratio": 1.1303452141951769,
+                "lo": 1.04410215383922,
+                "hi": 1.213258154322793
+              }
+            },
+            "duckdb_over_projection": {
+              "wall_ms": {
+                "ratio": 14.74139058522893,
+                "lo": 13.965941657127068,
+                "hi": 15.547630871519155
+              }
+            }
+          },
+          "diagnostics": {
+            "full": {
+              "candidate_visits": 4,
+              "certified_visits": 0,
+              "decoded_visits": 4,
+              "candidate_rows": 6146,
+              "certified_rows": 0,
+              "chunks_touched": 4,
+              "chunks_read": 4,
+              "rows_read": 6146,
+              "compressed_touched": 428,
+              "compressed_read": 428,
+              "uncompressed_read": 512,
+              "mixed_chunks_read": 1,
+              "key_bytes_read": 159,
+              "compressed_saved": 0
+            },
+            "active": {
+              "candidate_visits": 4,
+              "certified_visits": 1,
+              "decoded_visits": 3,
+              "candidate_rows": 6146,
+              "certified_rows": 2,
+              "chunks_touched": 4,
+              "chunks_read": 3,
+              "rows_read": 6144,
+              "compressed_touched": 428,
+              "compressed_read": 387,
+              "uncompressed_read": 473,
+              "mixed_chunks_read": 1,
+              "key_bytes_read": 159,
+              "compressed_saved": 41
+            },
+            "projection": {
+              "candidate_visits": 4,
+              "certified_visits": 2,
+              "decoded_visits": 2,
+              "candidate_rows": 6146,
+              "certified_rows": 2050,
+              "chunks_touched": 4,
+              "chunks_read": 2,
+              "rows_read": 4096,
+              "compressed_touched": 428,
+              "compressed_read": 277,
+              "uncompressed_read": 345,
+              "mixed_chunks_read": 1,
+              "key_bytes_read": 159,
+              "compressed_saved": 151
+            }
+          },
+          "rounds": {
+            "full": [
+              {
+                "wall_ms": 0.255862,
+                "scan_ms": 0.189056,
+                "cpp_ms": 0.189798
+              },
+              {
+                "wall_ms": 0.295588,
+                "scan_ms": 0.216434,
+                "cpp_ms": 0.218705
+              }
+            ],
+            "active": [
+              {
+                "wall_ms": 0.250832,
+                "scan_ms": 0.184637,
+                "cpp_ms": 0.185325
+              },
+              {
+                "wall_ms": 0.301574,
+                "scan_ms": 0.221526,
+                "cpp_ms": 0.223999
+              }
+            ],
+            "projection": [
+              {
+                "wall_ms": 0.243655,
+                "scan_ms": 0.176834,
+                "cpp_ms": 0.177497
+              },
+              {
+                "wall_ms": 0.25333,
+                "scan_ms": 0.183389,
+                "cpp_ms": 0.184626
+              }
+            ],
+            "duckdb": [
+              {
+                "wall_ms": 3.788258
+              },
+              {
+                "wall_ms": 3.537992
+              }
+            ]
+          },
+          "orders": [
+            [
+              "full",
+              "active",
+              "projection",
+              "duckdb"
+            ],
+            [
+              "active",
+              "projection",
+              "duckdb",
+              "full"
+            ]
+          ],
+          "reference_rows": 4,
+          "reference_sha256": "d5dc6cb1672a5b21acda0f2173e87d8b683beba15817e10bd191b9d8dc05be9b",
+          "results_checked": 12,
+          "mismatches": 0
+        },
+        "top": {
+          "median_ms": {
+            "full": {
+              "wall_ms": 0.29576199999999997,
+              "scan_ms": 0.204097,
+              "cpp_ms": 0.2062555
+            },
+            "active": {
+              "wall_ms": 0.2946175,
+              "scan_ms": 0.2003665,
+              "cpp_ms": 0.202395
+            },
+            "projection": {
+              "wall_ms": 0.251383,
+              "scan_ms": 0.16557650000000002,
+              "cpp_ms": 0.1669175
+            },
+            "duckdb": {
+              "wall_ms": 4.887130000000001
+            }
+          },
+          "ratios": {
+            "full_over_projection": {
+              "wall_ms": {
+                "ratio": 1.176539384127009,
+                "lo": 1.0672233718609105,
+                "hi": 1.2812476878443895
+              },
+              "scan_ms": {
+                "ratio": 1.2326447291735239,
+                "lo": 1.0950505752451547,
+                "hi": 1.3749493212113768
+              },
+              "cpp_ms": {
+                "ratio": 1.2356733116659429,
+                "lo": 1.0949086508662673,
+                "hi": 1.3806969531107463
+              }
+            },
+            "active_over_projection": {
+              "wall_ms": {
+                "ratio": 1.1719865702931382,
+                "lo": 1.052071179122742,
+                "hi": 1.286847485348235
+              },
+              "scan_ms": {
+                "ratio": 1.2101143580157812,
+                "lo": 1.075848018864002,
+                "hi": 1.3489772099023283
+              },
+              "cpp_ms": {
+                "ratio": 1.2125451195950094,
+                "lo": 1.0749918833564533,
+                "hi": 1.3542601715015508
+              }
+            },
+            "duckdb_over_projection": {
+              "wall_ms": {
+                "ratio": 19.440972539909225,
+                "lo": 18.91941821297144,
+                "hi": 19.98547796284928
+              }
+            }
+          },
+          "diagnostics": {
+            "full": {
+              "candidate_visits": 4,
+              "certified_visits": 0,
+              "decoded_visits": 4,
+              "candidate_rows": 6146,
+              "certified_rows": 0,
+              "chunks_touched": 4,
+              "chunks_read": 4,
+              "rows_read": 6146,
+              "compressed_touched": 428,
+              "compressed_read": 428,
+              "uncompressed_read": 512,
+              "mixed_chunks_read": 1,
+              "key_bytes_read": 159,
+              "compressed_saved": 0
+            },
+            "active": {
+              "candidate_visits": 4,
+              "certified_visits": 1,
+              "decoded_visits": 3,
+              "candidate_rows": 6146,
+              "certified_rows": 2,
+              "chunks_touched": 4,
+              "chunks_read": 3,
+              "rows_read": 6144,
+              "compressed_touched": 428,
+              "compressed_read": 387,
+              "uncompressed_read": 473,
+              "mixed_chunks_read": 1,
+              "key_bytes_read": 159,
+              "compressed_saved": 41
+            },
+            "projection": {
+              "candidate_visits": 4,
+              "certified_visits": 2,
+              "decoded_visits": 2,
+              "candidate_rows": 6146,
+              "certified_rows": 2050,
+              "chunks_touched": 4,
+              "chunks_read": 2,
+              "rows_read": 4096,
+              "compressed_touched": 428,
+              "compressed_read": 234,
+              "uncompressed_read": 278,
+              "mixed_chunks_read": 1,
+              "key_bytes_read": 159,
+              "compressed_saved": 194
+            }
+          },
+          "rounds": {
+            "full": [
+              {
+                "wall_ms": 0.262506,
+                "scan_ms": 0.184366,
+                "cpp_ms": 0.185483
+              },
+              {
+                "wall_ms": 0.329018,
+                "scan_ms": 0.223828,
+                "cpp_ms": 0.227028
+              }
+            ],
+            "active": [
+              {
+                "wall_ms": 0.258779,
+                "scan_ms": 0.181133,
+                "cpp_ms": 0.182109
+              },
+              {
+                "wall_ms": 0.330456,
+                "scan_ms": 0.2196,
+                "cpp_ms": 0.222681
+              }
+            ],
+            "projection": [
+              {
+                "wall_ms": 0.245971,
+                "scan_ms": 0.168363,
+                "cpp_ms": 0.169405
+              },
+              {
+                "wall_ms": 0.256795,
+                "scan_ms": 0.16279,
+                "cpp_ms": 0.16443
+              }
+            ],
+            "duckdb": [
+              {
+                "wall_ms": 4.915848
+              },
+              {
+                "wall_ms": 4.858412
+              }
+            ]
+          },
+          "orders": [
+            [
+              "full",
+              "active",
+              "projection",
+              "duckdb"
+            ],
+            [
+              "active",
+              "projection",
+              "duckdb",
+              "full"
+            ]
+          ],
+          "reference_rows": 6,
+          "reference_sha256": "59ac4e4f0d7f19d388ba67f139b7a3495eca8810a5fa84bc1bffe15921d4aebd",
+          "results_checked": 12,
+          "mismatches": 0
+        }
+      }
+    }
+  }
+}

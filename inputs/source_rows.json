@@ -1,0 +1,50 @@
+{
+  "cases": {
+    "ait_fox": {
+      "file_sha256": "cf459bd9409a3fb4a73bd84124d91b76230252b8e585c5878e1e69877c908f87",
+      "rows": 111971,
+      "rows_sha256": "6d02b39ea9d62a85b425b14cb8ed64e5ad14fbfcb327ceab191e4d2ae478c97b"
+    },
+    "ait_fox_full": {
+      "file_sha256": "c8109fee028aeb1665846e9a6ff99903c8b7932e5e1bc0bdc081792ac3b3d5d0",
+      "rows": 1949733,
+      "rows_sha256": "827c87ee7c2aa054fbacba76fbc35c71c78663f576232628663523782117d412"
+    },
+    "ait_rm": {
+      "file_sha256": "1dc989ab26b3b73d2e94283c0051c099a885036b76db5822644d82e5df133c31",
+      "rows": 37439,
+      "rows_sha256": "291f9f694fa6a57f463ec24e824b4e3b6ea8d719adb6fefc2df2634c98fc423e"
+    },
+    "ait_rm_full": {
+      "file_sha256": "172451783fc2a8598ba1b4d6b1e9de023cdf768c31ed28dfbedee9766b12c6ad",
+      "rows": 573245,
+      "rows_sha256": "8f34c62840133e04ac27ad0dd8d8c4525694f094e8b25f0b81afe3a9ecdb7558"
+    },
+    "caml": {
+      "file_sha256": "909f2ccc98accc472c04b0988dd3d761bf144a3a0e1002e7358022bff3766782",
+      "rows": 73810,
+      "rows_sha256": "97e9eb6f4a92f5b07b061ffe1cf31c25104006f3e0dcc0acc14c735107ca8f4e"
+    },
+    "cptc": {
+      "file_sha256": "4b64ae9293735fc4ceed2526651517373f6acd1b82627c126098757723b1372e",
+      "rows": 406409,
+      "rows_sha256": "d1a14850bd1c55876a7c71edae20357bd0beed0857b0c9c31a37e6504306ab28"
+    },
+    "mta": {
+      "file_sha256": "bf55f380ae5f313a9248c8dccc4885e32eb0fc290e96f2eeccc97c2e531d9f37",
+      "rows": 17380,
+      "rows_sha256": "4ea8e83b9bf75a8207071b521ef252cff47d9f59ffabe1469e1dc4e56626909b"
+    }
+  },
+  "columns": [
+    "id",
+    "kind",
+    "source",
+    "t",
+    "peer",
+    "host",
+    "port",
+    "raw"
+  ],
+  "format": "sqlite-evidence-v1"
+}

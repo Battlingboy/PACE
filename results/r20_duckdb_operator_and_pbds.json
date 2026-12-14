@@ -1,0 +1,1074 @@
+{
+  "experiment": "native_duckdb_c11_vectorized_table_scan_and_multi_dataset_pbds_controls",
+  "duckdb_version": "1.5.6",
+  "c_source_sha256": "b4f284ab063bb8449f5768b719ed50a969aed2d5198c58d48bb1eaffe5d24a12",
+  "driver_sha256": {
+    "r20_duckdb_operator_and_pbds.py": "986892528418fb4bb4b66fcc1cb0a7f9294e54033028505c9f247729a3e21a58"
+  },
+  "explain_analyze_table_scan_verified": true,
+  "total_alerts_verified": 925,
+  "total_plan_query_alert_checks": 13875,
+  "total_oracle_mismatches": 0,
+  "cohorts": {
+    "caml": {
+      "total_rows": 42868,
+      "event_rows": 24822,
+      "total_blocks": 401,
+      "tested_alerts": 48,
+      "total_pairs_Z": 15853979660,
+      "c4_strong_surviving": 48,
+      "c4_weak_surviving": 48,
+      "oracle_mismatches": 0,
+      "queries": {
+        "q_cnt": {
+          "native_duckdb": {
+            "wall_ms": 31.867,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 3.85,
+            "scan_ms": 2.883,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 15696,
+            "decoded_timestamps": 989664,
+            "emitted_rows": 48
+          },
+          "oracle_pbds": {
+            "wall_ms": 3.807,
+            "scan_ms": 2.848,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 15696,
+            "decoded_timestamps": 989664,
+            "emitted_rows": 48
+          },
+          "active_sweep": {
+            "wall_ms": 1.044,
+            "scan_ms": 0.091,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 48,
+            "decoded_timestamps": 2160,
+            "emitted_rows": 48
+          },
+          "cert": {
+            "wall_ms": 1.023,
+            "scan_ms": 0.088,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 48,
+            "decoded_timestamps": 2160,
+            "emitted_rows": 48
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 31.15,
+            "over_zonemap": 3.76,
+            "over_oracle_pbds": 3.72,
+            "over_active_sweep": 1.02
+          },
+          "speedups_scan": {
+            "over_zonemap": 32.76,
+            "over_oracle_pbds": 32.36,
+            "over_active_sweep": 1.03
+          }
+        },
+        "q_top": {
+          "native_duckdb": {
+            "wall_ms": 257.945,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 7.081,
+            "scan_ms": 3.984,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 15696,
+            "decoded_timestamps": 989664,
+            "emitted_rows": 15728
+          },
+          "oracle_pbds": {
+            "wall_ms": 6.562,
+            "scan_ms": 3.957,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 15696,
+            "decoded_timestamps": 989664,
+            "emitted_rows": 15728
+          },
+          "active_sweep": {
+            "wall_ms": 2.831,
+            "scan_ms": 0.153,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 48,
+            "decoded_timestamps": 2160,
+            "emitted_rows": 15728
+          },
+          "cert": {
+            "wall_ms": 2.696,
+            "scan_ms": 0.15,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 48,
+            "decoded_timestamps": 2160,
+            "emitted_rows": 15728
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 95.68,
+            "over_zonemap": 2.63,
+            "over_oracle_pbds": 2.43,
+            "over_active_sweep": 1.05
+          },
+          "speedups_scan": {
+            "over_zonemap": 26.56,
+            "over_oracle_pbds": 26.38,
+            "over_active_sweep": 1.02
+          }
+        },
+        "q_c4": {
+          "native_duckdb": {
+            "wall_ms": 5062.345,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 13.966,
+            "scan_ms": 13.264,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 15696,
+            "decoded_timestamps": 989664,
+            "emitted_rows": 48
+          },
+          "oracle_pbds": {
+            "wall_ms": 13.665,
+            "scan_ms": 13.229,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 15696,
+            "decoded_timestamps": 989664,
+            "emitted_rows": 48
+          },
+          "active_sweep": {
+            "wall_ms": 13.605,
+            "scan_ms": 13.211,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 15696,
+            "decoded_timestamps": 989664,
+            "emitted_rows": 48
+          },
+          "cert": {
+            "wall_ms": 0.558,
+            "scan_ms": 0.208,
+            "candidate_k3_blocks": 15696,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 48
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 9072.3,
+            "over_zonemap": 25.03,
+            "over_oracle_pbds": 24.49,
+            "over_active_sweep": 24.38
+          },
+          "speedups_scan": {
+            "over_zonemap": 63.77,
+            "over_oracle_pbds": 63.6,
+            "over_active_sweep": 63.51
+          }
+        }
+      },
+      "single_alert_prepared_count_ms": {
+        "zonemap_wall_ms": 14.4,
+        "zonemap_scan_ms": 3.1,
+        "zonemap_decoded_blocks": 15696,
+        "cert_wall_ms": 11.45,
+        "cert_scan_ms": 0.31,
+        "cert_decoded_blocks": 48
+      }
+    },
+    "cptc": {
+      "total_rows": 406409,
+      "event_rows": 298544,
+      "total_blocks": 5938,
+      "tested_alerts": 512,
+      "total_pairs_Z": 1376521,
+      "c4_strong_surviving": 93,
+      "c4_weak_surviving": 93,
+      "oracle_mismatches": 0,
+      "queries": {
+        "q_cnt": {
+          "native_duckdb": {
+            "wall_ms": 79.625,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 1.981,
+            "scan_ms": 0.952,
+            "candidate_k3_blocks": 282,
+            "decoded_k3_blocks": 282,
+            "decoded_timestamps": 15243,
+            "emitted_rows": 95
+          },
+          "oracle_pbds": {
+            "wall_ms": 1.95,
+            "scan_ms": 0.944,
+            "candidate_k3_blocks": 282,
+            "decoded_k3_blocks": 281,
+            "decoded_timestamps": 15239,
+            "emitted_rows": 95
+          },
+          "active_sweep": {
+            "wall_ms": 1.944,
+            "scan_ms": 0.934,
+            "candidate_k3_blocks": 282,
+            "decoded_k3_blocks": 244,
+            "decoded_timestamps": 13209,
+            "emitted_rows": 95
+          },
+          "cert": {
+            "wall_ms": 1.943,
+            "scan_ms": 0.931,
+            "candidate_k3_blocks": 282,
+            "decoded_k3_blocks": 244,
+            "decoded_timestamps": 13209,
+            "emitted_rows": 95
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 40.98,
+            "over_zonemap": 1.02,
+            "over_oracle_pbds": 1.0,
+            "over_active_sweep": 1.0
+          },
+          "speedups_scan": {
+            "over_zonemap": 1.02,
+            "over_oracle_pbds": 1.01,
+            "over_active_sweep": 1.0
+          }
+        },
+        "q_top": {
+          "native_duckdb": {
+            "wall_ms": 159.006,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 3.738,
+            "scan_ms": 0.968,
+            "candidate_k3_blocks": 282,
+            "decoded_k3_blocks": 282,
+            "decoded_timestamps": 15243,
+            "emitted_rows": 1303
+          },
+          "oracle_pbds": {
+            "wall_ms": 3.72,
+            "scan_ms": 0.968,
+            "candidate_k3_blocks": 282,
+            "decoded_k3_blocks": 281,
+            "decoded_timestamps": 15239,
+            "emitted_rows": 1303
+          },
+          "active_sweep": {
+            "wall_ms": 3.697,
+            "scan_ms": 0.959,
+            "candidate_k3_blocks": 282,
+            "decoded_k3_blocks": 244,
+            "decoded_timestamps": 13209,
+            "emitted_rows": 1303
+          },
+          "cert": {
+            "wall_ms": 3.676,
+            "scan_ms": 0.945,
+            "candidate_k3_blocks": 282,
+            "decoded_k3_blocks": 223,
+            "decoded_timestamps": 11913,
+            "emitted_rows": 1303
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 43.26,
+            "over_zonemap": 1.02,
+            "over_oracle_pbds": 1.01,
+            "over_active_sweep": 1.01
+          },
+          "speedups_scan": {
+            "over_zonemap": 1.02,
+            "over_oracle_pbds": 1.02,
+            "over_active_sweep": 1.01
+          }
+        },
+        "q_c4": {
+          "native_duckdb": {
+            "wall_ms": 6684.744,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 7.348,
+            "scan_ms": 6.534,
+            "candidate_k3_blocks": 287,
+            "decoded_k3_blocks": 287,
+            "decoded_timestamps": 15383,
+            "emitted_rows": 512
+          },
+          "oracle_pbds": {
+            "wall_ms": 6.913,
+            "scan_ms": 6.268,
+            "candidate_k3_blocks": 287,
+            "decoded_k3_blocks": 286,
+            "decoded_timestamps": 15379,
+            "emitted_rows": 512
+          },
+          "active_sweep": {
+            "wall_ms": 6.373,
+            "scan_ms": 5.902,
+            "candidate_k3_blocks": 287,
+            "decoded_k3_blocks": 287,
+            "decoded_timestamps": 15383,
+            "emitted_rows": 512
+          },
+          "cert": {
+            "wall_ms": 1.552,
+            "scan_ms": 1.107,
+            "candidate_k3_blocks": 287,
+            "decoded_k3_blocks": 41,
+            "decoded_timestamps": 2379,
+            "emitted_rows": 512
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 4307.18,
+            "over_zonemap": 4.73,
+            "over_oracle_pbds": 4.45,
+            "over_active_sweep": 4.11
+          },
+          "speedups_scan": {
+            "over_zonemap": 5.9,
+            "over_oracle_pbds": 5.66,
+            "over_active_sweep": 5.33
+          }
+        }
+      },
+      "single_alert_prepared_count_ms": {
+        "zonemap_wall_ms": 129.79,
+        "zonemap_scan_ms": 7.28,
+        "zonemap_decoded_blocks": 282,
+        "cert_wall_ms": 129.81,
+        "cert_scan_ms": 7.28,
+        "cert_decoded_blocks": 244
+      }
+    },
+    "nezha": {
+      "total_rows": 195473,
+      "event_rows": 94024,
+      "total_blocks": 1474,
+      "tested_alerts": 256,
+      "total_pairs_Z": 47467080,
+      "c4_strong_surviving": 256,
+      "c4_weak_surviving": 256,
+      "oracle_mismatches": 0,
+      "queries": {
+        "q_cnt": {
+          "native_duckdb": {
+            "wall_ms": 47.951,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 1.805,
+            "scan_ms": 0.784,
+            "candidate_k3_blocks": 1735,
+            "decoded_k3_blocks": 1735,
+            "decoded_timestamps": 111028,
+            "emitted_rows": 256
+          },
+          "oracle_pbds": {
+            "wall_ms": 1.784,
+            "scan_ms": 0.783,
+            "candidate_k3_blocks": 1735,
+            "decoded_k3_blocks": 1735,
+            "decoded_timestamps": 111028,
+            "emitted_rows": 256
+          },
+          "active_sweep": {
+            "wall_ms": 1.642,
+            "scan_ms": 0.642,
+            "candidate_k3_blocks": 1735,
+            "decoded_k3_blocks": 1173,
+            "decoded_timestamps": 75060,
+            "emitted_rows": 256
+          },
+          "cert": {
+            "wall_ms": 1.639,
+            "scan_ms": 0.641,
+            "candidate_k3_blocks": 1735,
+            "decoded_k3_blocks": 1173,
+            "decoded_timestamps": 75060,
+            "emitted_rows": 256
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 29.26,
+            "over_zonemap": 1.1,
+            "over_oracle_pbds": 1.09,
+            "over_active_sweep": 1.0
+          },
+          "speedups_scan": {
+            "over_zonemap": 1.22,
+            "over_oracle_pbds": 1.22,
+            "over_active_sweep": 1.0
+          }
+        },
+        "q_top": {
+          "native_duckdb": {
+            "wall_ms": 78.087,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 3.896,
+            "scan_ms": 0.914,
+            "candidate_k3_blocks": 1735,
+            "decoded_k3_blocks": 1735,
+            "decoded_timestamps": 111028,
+            "emitted_rows": 2762
+          },
+          "oracle_pbds": {
+            "wall_ms": 3.84,
+            "scan_ms": 0.924,
+            "candidate_k3_blocks": 1735,
+            "decoded_k3_blocks": 1735,
+            "decoded_timestamps": 111028,
+            "emitted_rows": 2762
+          },
+          "active_sweep": {
+            "wall_ms": 3.677,
+            "scan_ms": 0.736,
+            "candidate_k3_blocks": 1735,
+            "decoded_k3_blocks": 1173,
+            "decoded_timestamps": 75060,
+            "emitted_rows": 2762
+          },
+          "cert": {
+            "wall_ms": 3.566,
+            "scan_ms": 0.649,
+            "candidate_k3_blocks": 1735,
+            "decoded_k3_blocks": 888,
+            "decoded_timestamps": 56820,
+            "emitted_rows": 2762
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 21.9,
+            "over_zonemap": 1.09,
+            "over_oracle_pbds": 1.08,
+            "over_active_sweep": 1.03
+          },
+          "speedups_scan": {
+            "over_zonemap": 1.41,
+            "over_oracle_pbds": 1.42,
+            "over_active_sweep": 1.13
+          }
+        },
+        "q_c4": {
+          "native_duckdb": {
+            "wall_ms": 728.365,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 3.275,
+            "scan_ms": 2.597,
+            "candidate_k3_blocks": 1738,
+            "decoded_k3_blocks": 1738,
+            "decoded_timestamps": 111220,
+            "emitted_rows": 256
+          },
+          "oracle_pbds": {
+            "wall_ms": 3.015,
+            "scan_ms": 2.577,
+            "candidate_k3_blocks": 1738,
+            "decoded_k3_blocks": 1738,
+            "decoded_timestamps": 111220,
+            "emitted_rows": 256
+          },
+          "active_sweep": {
+            "wall_ms": 2.948,
+            "scan_ms": 2.549,
+            "candidate_k3_blocks": 1738,
+            "decoded_k3_blocks": 1738,
+            "decoded_timestamps": 111220,
+            "emitted_rows": 256
+          },
+          "cert": {
+            "wall_ms": 0.931,
+            "scan_ms": 0.561,
+            "candidate_k3_blocks": 1738,
+            "decoded_k3_blocks": 246,
+            "decoded_timestamps": 15744,
+            "emitted_rows": 256
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 782.35,
+            "over_zonemap": 3.52,
+            "over_oracle_pbds": 3.24,
+            "over_active_sweep": 3.17
+          },
+          "speedups_scan": {
+            "over_zonemap": 4.63,
+            "over_oracle_pbds": 4.59,
+            "over_active_sweep": 4.54
+          }
+        }
+      },
+      "single_alert_prepared_count_ms": {
+        "zonemap_wall_ms": 63.07,
+        "zonemap_scan_ms": 2.55,
+        "zonemap_decoded_blocks": 1735,
+        "cert_wall_ms": 63.02,
+        "cert_scan_ms": 2.41,
+        "cert_decoded_blocks": 1173
+      }
+    },
+    "ait_fox_full": {
+      "total_rows": 1873726,
+      "event_rows": 1450686,
+      "total_blocks": 22779,
+      "tested_alerts": 34,
+      "total_pairs_Z": 112809,
+      "c4_strong_surviving": 3,
+      "c4_weak_surviving": 3,
+      "oracle_mismatches": 0,
+      "queries": {
+        "q_cnt": {
+          "native_duckdb": {
+            "wall_ms": 10.44,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 1.169,
+            "scan_ms": 0.201,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 153,
+            "decoded_timestamps": 9636,
+            "emitted_rows": 3
+          },
+          "oracle_pbds": {
+            "wall_ms": 1.136,
+            "scan_ms": 0.198,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 153,
+            "decoded_timestamps": 9636,
+            "emitted_rows": 3
+          },
+          "active_sweep": {
+            "wall_ms": 1.112,
+            "scan_ms": 0.173,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 12,
+            "decoded_timestamps": 768,
+            "emitted_rows": 3
+          },
+          "cert": {
+            "wall_ms": 1.11,
+            "scan_ms": 0.173,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 12,
+            "decoded_timestamps": 768,
+            "emitted_rows": 3
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 9.41,
+            "over_zonemap": 1.05,
+            "over_oracle_pbds": 1.02,
+            "over_active_sweep": 1.0
+          },
+          "speedups_scan": {
+            "over_zonemap": 1.16,
+            "over_oracle_pbds": 1.14,
+            "over_active_sweep": 1.0
+          }
+        },
+        "q_top": {
+          "native_duckdb": {
+            "wall_ms": 12.874,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 1.45,
+            "scan_ms": 0.217,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 153,
+            "decoded_timestamps": 9636,
+            "emitted_rows": 261
+          },
+          "oracle_pbds": {
+            "wall_ms": 1.442,
+            "scan_ms": 0.215,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 153,
+            "decoded_timestamps": 9636,
+            "emitted_rows": 261
+          },
+          "active_sweep": {
+            "wall_ms": 1.391,
+            "scan_ms": 0.174,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 12,
+            "decoded_timestamps": 768,
+            "emitted_rows": 261
+          },
+          "cert": {
+            "wall_ms": 1.381,
+            "scan_ms": 0.175,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 12,
+            "decoded_timestamps": 768,
+            "emitted_rows": 261
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 9.32,
+            "over_zonemap": 1.05,
+            "over_oracle_pbds": 1.04,
+            "over_active_sweep": 1.01
+          },
+          "speedups_scan": {
+            "over_zonemap": 1.24,
+            "over_oracle_pbds": 1.23,
+            "over_active_sweep": 0.99
+          }
+        },
+        "q_c4": {
+          "native_duckdb": {
+            "wall_ms": 21.913,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 0.702,
+            "scan_ms": 0.256,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 153,
+            "decoded_timestamps": 9636,
+            "emitted_rows": 34
+          },
+          "oracle_pbds": {
+            "wall_ms": 0.611,
+            "scan_ms": 0.249,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 153,
+            "decoded_timestamps": 9636,
+            "emitted_rows": 34
+          },
+          "active_sweep": {
+            "wall_ms": 0.603,
+            "scan_ms": 0.244,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 153,
+            "decoded_timestamps": 9636,
+            "emitted_rows": 34
+          },
+          "cert": {
+            "wall_ms": 0.494,
+            "scan_ms": 0.145,
+            "candidate_k3_blocks": 153,
+            "decoded_k3_blocks": 6,
+            "decoded_timestamps": 384,
+            "emitted_rows": 34
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 44.36,
+            "over_zonemap": 1.42,
+            "over_oracle_pbds": 1.24,
+            "over_active_sweep": 1.22
+          },
+          "speedups_scan": {
+            "over_zonemap": 1.77,
+            "over_oracle_pbds": 1.72,
+            "over_active_sweep": 1.68
+          }
+        }
+      },
+      "single_alert_prepared_count_ms": null
+    },
+    "ait_rm_full": {
+      "total_rows": 344436,
+      "event_rows": 333225,
+      "total_blocks": 5329,
+      "tested_alerts": 27,
+      "total_pairs_Z": 138015,
+      "c4_strong_surviving": 3,
+      "c4_weak_surviving": 3,
+      "oracle_mismatches": 0,
+      "queries": {
+        "q_cnt": {
+          "native_duckdb": {
+            "wall_ms": 4.143,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 1.036,
+            "scan_ms": 0.066,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 186,
+            "decoded_timestamps": 11607,
+            "emitted_rows": 3
+          },
+          "oracle_pbds": {
+            "wall_ms": 1.001,
+            "scan_ms": 0.063,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 186,
+            "decoded_timestamps": 11607,
+            "emitted_rows": 3
+          },
+          "active_sweep": {
+            "wall_ms": 0.959,
+            "scan_ms": 0.03,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 9,
+            "decoded_timestamps": 576,
+            "emitted_rows": 3
+          },
+          "cert": {
+            "wall_ms": 0.947,
+            "scan_ms": 0.03,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 9,
+            "decoded_timestamps": 576,
+            "emitted_rows": 3
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 4.37,
+            "over_zonemap": 1.09,
+            "over_oracle_pbds": 1.06,
+            "over_active_sweep": 1.01
+          },
+          "speedups_scan": {
+            "over_zonemap": 2.2,
+            "over_oracle_pbds": 2.1,
+            "over_active_sweep": 1.0
+          }
+        },
+        "q_top": {
+          "native_duckdb": {
+            "wall_ms": 7.634,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 1.328,
+            "scan_ms": 0.08,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 186,
+            "decoded_timestamps": 11607,
+            "emitted_rows": 294
+          },
+          "oracle_pbds": {
+            "wall_ms": 1.3,
+            "scan_ms": 0.078,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 186,
+            "decoded_timestamps": 11607,
+            "emitted_rows": 294
+          },
+          "active_sweep": {
+            "wall_ms": 1.246,
+            "scan_ms": 0.032,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 9,
+            "decoded_timestamps": 576,
+            "emitted_rows": 294
+          },
+          "cert": {
+            "wall_ms": 1.234,
+            "scan_ms": 0.031,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 9,
+            "decoded_timestamps": 576,
+            "emitted_rows": 294
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 6.19,
+            "over_zonemap": 1.08,
+            "over_oracle_pbds": 1.05,
+            "over_active_sweep": 1.01
+          },
+          "speedups_scan": {
+            "over_zonemap": 2.58,
+            "over_oracle_pbds": 2.52,
+            "over_active_sweep": 1.03
+          }
+        },
+        "q_c4": {
+          "native_duckdb": {
+            "wall_ms": 22.506,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 0.636,
+            "scan_ms": 0.192,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 186,
+            "decoded_timestamps": 11607,
+            "emitted_rows": 27
+          },
+          "oracle_pbds": {
+            "wall_ms": 0.556,
+            "scan_ms": 0.193,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 186,
+            "decoded_timestamps": 11607,
+            "emitted_rows": 27
+          },
+          "active_sweep": {
+            "wall_ms": 0.539,
+            "scan_ms": 0.188,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 186,
+            "decoded_timestamps": 11607,
+            "emitted_rows": 27
+          },
+          "cert": {
+            "wall_ms": 0.362,
+            "scan_ms": 0.026,
+            "candidate_k3_blocks": 186,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 27
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 62.17,
+            "over_zonemap": 1.76,
+            "over_oracle_pbds": 1.54,
+            "over_active_sweep": 1.49
+          },
+          "speedups_scan": {
+            "over_zonemap": 7.38,
+            "over_oracle_pbds": 7.42,
+            "over_active_sweep": 7.23
+          }
+        }
+      },
+      "single_alert_prepared_count_ms": null
+    },
+    "mta": {
+      "total_rows": 17380,
+      "event_rows": 16858,
+      "total_blocks": 366,
+      "tested_alerts": 48,
+      "total_pairs_Z": 481647,
+      "c4_strong_surviving": 27,
+      "c4_weak_surviving": 27,
+      "oracle_mismatches": 0,
+      "queries": {
+        "q_cnt": {
+          "native_duckdb": {
+            "wall_ms": 9.45,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 1.16,
+            "scan_ms": 0.148,
+            "candidate_k3_blocks": 284,
+            "decoded_k3_blocks": 284,
+            "decoded_timestamps": 17541,
+            "emitted_rows": 27
+          },
+          "oracle_pbds": {
+            "wall_ms": 1.121,
+            "scan_ms": 0.145,
+            "candidate_k3_blocks": 284,
+            "decoded_k3_blocks": 284,
+            "decoded_timestamps": 17541,
+            "emitted_rows": 27
+          },
+          "active_sweep": {
+            "wall_ms": 1.1,
+            "scan_ms": 0.115,
+            "candidate_k3_blocks": 284,
+            "decoded_k3_blocks": 133,
+            "decoded_timestamps": 8381,
+            "emitted_rows": 27
+          },
+          "cert": {
+            "wall_ms": 1.081,
+            "scan_ms": 0.11,
+            "candidate_k3_blocks": 284,
+            "decoded_k3_blocks": 133,
+            "decoded_timestamps": 8381,
+            "emitted_rows": 27
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 8.74,
+            "over_zonemap": 1.07,
+            "over_oracle_pbds": 1.04,
+            "over_active_sweep": 1.02
+          },
+          "speedups_scan": {
+            "over_zonemap": 1.35,
+            "over_oracle_pbds": 1.32,
+            "over_active_sweep": 1.05
+          }
+        },
+        "q_top": {
+          "native_duckdb": {
+            "wall_ms": 42.181,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 2.475,
+            "scan_ms": 0.171,
+            "candidate_k3_blocks": 284,
+            "decoded_k3_blocks": 284,
+            "decoded_timestamps": 17541,
+            "emitted_rows": 474
+          },
+          "oracle_pbds": {
+            "wall_ms": 2.45,
+            "scan_ms": 0.169,
+            "candidate_k3_blocks": 284,
+            "decoded_k3_blocks": 284,
+            "decoded_timestamps": 17541,
+            "emitted_rows": 474
+          },
+          "active_sweep": {
+            "wall_ms": 2.406,
+            "scan_ms": 0.128,
+            "candidate_k3_blocks": 284,
+            "decoded_k3_blocks": 133,
+            "decoded_timestamps": 8381,
+            "emitted_rows": 474
+          },
+          "cert": {
+            "wall_ms": 2.399,
+            "scan_ms": 0.128,
+            "candidate_k3_blocks": 284,
+            "decoded_k3_blocks": 133,
+            "decoded_timestamps": 8381,
+            "emitted_rows": 474
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 17.58,
+            "over_zonemap": 1.03,
+            "over_oracle_pbds": 1.02,
+            "over_active_sweep": 1.0
+          },
+          "speedups_scan": {
+            "over_zonemap": 1.34,
+            "over_oracle_pbds": 1.32,
+            "over_active_sweep": 1.0
+          }
+        },
+        "q_c4": {
+          "native_duckdb": {
+            "wall_ms": 1092.764,
+            "scan_ms": 0.0,
+            "candidate_k3_blocks": 0,
+            "decoded_k3_blocks": 0,
+            "decoded_timestamps": 0,
+            "emitted_rows": 0
+          },
+          "zonemap": {
+            "wall_ms": 2.573,
+            "scan_ms": 1.827,
+            "candidate_k3_blocks": 324,
+            "decoded_k3_blocks": 324,
+            "decoded_timestamps": 20068,
+            "emitted_rows": 48
+          },
+          "oracle_pbds": {
+            "wall_ms": 2.151,
+            "scan_ms": 1.696,
+            "candidate_k3_blocks": 324,
+            "decoded_k3_blocks": 324,
+            "decoded_timestamps": 20068,
+            "emitted_rows": 48
+          },
+          "active_sweep": {
+            "wall_ms": 2.067,
+            "scan_ms": 1.672,
+            "candidate_k3_blocks": 324,
+            "decoded_k3_blocks": 324,
+            "decoded_timestamps": 20068,
+            "emitted_rows": 48
+          },
+          "cert": {
+            "wall_ms": 0.414,
+            "scan_ms": 0.055,
+            "candidate_k3_blocks": 324,
+            "decoded_k3_blocks": 1,
+            "decoded_timestamps": 58,
+            "emitted_rows": 48
+          },
+          "speedups_wall": {
+            "over_native_duckdb": 2639.53,
+            "over_zonemap": 6.21,
+            "over_oracle_pbds": 5.2,
+            "over_active_sweep": 4.99
+          },
+          "speedups_scan": {
+            "over_zonemap": 33.22,
+            "over_oracle_pbds": 30.84,
+            "over_active_sweep": 30.4
+          }
+        }
+      },
+      "single_alert_prepared_count_ms": {
+        "zonemap_wall_ms": 11.69,
+        "zonemap_scan_ms": 0.38,
+        "zonemap_decoded_blocks": 284,
+        "cert_wall_ms": 11.65,
+        "cert_scan_ms": 0.35,
+        "cert_decoded_blocks": 133
+      }
+    }
+  }
+}

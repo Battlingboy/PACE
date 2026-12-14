@@ -1,0 +1,211 @@
+{
+  "audit": "per_alert_key_decode_bound_and_real_store_count_ablation",
+  "totals": {
+    "stores_audited": 8,
+    "tested_alerts_total": 986,
+    "active_alert_key_instances": 518,
+    "decode_bound_violations": 0
+  },
+  "cases": {
+    "cptc": {
+      "tested_alerts": 512,
+      "active_alert_key_instances": 173,
+      "decode_bound_violations": 0,
+      "max_K_per_alert_key": 930,
+      "max_B_per_alert_key": 33,
+      "max_Bov_per_alert_key": 32,
+      "total_block_visits": 1478,
+      "decodable_k3_blocks": 1396,
+      "sum_transitions": {
+        "delta_owner": 4742,
+        "delta_f": 9882,
+        "delta_b": 9882,
+        "cancelled_membership_ticks": 0
+      },
+      "sum_decoded_blocks": {
+        "owner": 223,
+        "pair_count_delta_f": 244,
+        "full_set_delta_b": 244
+      },
+      "total_pairs_Z": 1376521,
+      "sqlite_c11_count_batch_ms": {
+        "always_decode_ms": 0.997,
+        "delta_b_ms": 0.42,
+        "delta_f_ms": 0.42
+      }
+    },
+    "mta": {
+      "tested_alerts": 48,
+      "active_alert_key_instances": 29,
+      "decode_bound_violations": 0,
+      "max_K_per_alert_key": 46,
+      "max_B_per_alert_key": 29,
+      "max_Bov_per_alert_key": 0,
+      "total_block_visits": 293,
+      "decodable_k3_blocks": 285,
+      "sum_transitions": {
+        "delta_owner": 659,
+        "delta_f": 1262,
+        "delta_b": 1262,
+        "cancelled_membership_ticks": 0
+      },
+      "sum_decoded_blocks": {
+        "owner": 133,
+        "pair_count_delta_f": 133,
+        "full_set_delta_b": 133
+      },
+      "total_pairs_Z": 481647,
+      "sqlite_c11_count_batch_ms": {
+        "always_decode_ms": 0.391,
+        "delta_b_ms": 0.282,
+        "delta_f_ms": 0.277
+      }
+    },
+    "caml": {
+      "tested_alerts": 48,
+      "active_alert_key_instances": 48,
+      "decode_bound_violations": 0,
+      "max_K_per_alert_key": 3,
+      "max_B_per_alert_key": 327,
+      "max_Bov_per_alert_key": 5,
+      "total_block_visits": 15696,
+      "decodable_k3_blocks": 15696,
+      "sum_transitions": {
+        "delta_owner": 189,
+        "delta_f": 282,
+        "delta_b": 282,
+        "cancelled_membership_ticks": 0
+      },
+      "sum_decoded_blocks": {
+        "owner": 48,
+        "pair_count_delta_f": 48,
+        "full_set_delta_b": 48
+      },
+      "total_pairs_Z": 15853979660,
+      "sqlite_c11_count_batch_ms": {
+        "always_decode_ms": 10.19,
+        "delta_b_ms": 0.273,
+        "delta_f_ms": 0.259
+      }
+    },
+    "ait_fox": {
+      "tested_alerts": 34,
+      "active_alert_key_instances": 3,
+      "decode_bound_violations": 0,
+      "max_K_per_alert_key": 2,
+      "max_B_per_alert_key": 84,
+      "max_Bov_per_alert_key": 83,
+      "total_block_visits": 252,
+      "decodable_k3_blocks": 150,
+      "sum_transitions": {
+        "delta_owner": 9,
+        "delta_f": 12,
+        "delta_b": 12,
+        "cancelled_membership_ticks": 0
+      },
+      "sum_decoded_blocks": {
+        "owner": 9,
+        "pair_count_delta_f": 9,
+        "full_set_delta_b": 9
+      },
+      "total_pairs_Z": 112809,
+      "sqlite_c11_count_batch_ms": null
+    },
+    "ait_fox_full": {
+      "tested_alerts": 34,
+      "active_alert_key_instances": 3,
+      "decode_bound_violations": 0,
+      "max_K_per_alert_key": 2,
+      "max_B_per_alert_key": 85,
+      "max_Bov_per_alert_key": 84,
+      "total_block_visits": 255,
+      "decodable_k3_blocks": 153,
+      "sum_transitions": {
+        "delta_owner": 9,
+        "delta_f": 12,
+        "delta_b": 12,
+        "cancelled_membership_ticks": 0
+      },
+      "sum_decoded_blocks": {
+        "owner": 12,
+        "pair_count_delta_f": 12,
+        "full_set_delta_b": 12
+      },
+      "total_pairs_Z": 112809,
+      "sqlite_c11_count_batch_ms": null
+    },
+    "ait_rm": {
+      "tested_alerts": 27,
+      "active_alert_key_instances": 3,
+      "decode_bound_violations": 0,
+      "max_K_per_alert_key": 3,
+      "max_B_per_alert_key": 98,
+      "max_Bov_per_alert_key": 42,
+      "total_block_visits": 294,
+      "decodable_k3_blocks": 195,
+      "sum_transitions": {
+        "delta_owner": 12,
+        "delta_f": 18,
+        "delta_b": 18,
+        "cancelled_membership_ticks": 0
+      },
+      "sum_decoded_blocks": {
+        "owner": 6,
+        "pair_count_delta_f": 6,
+        "full_set_delta_b": 6
+      },
+      "total_pairs_Z": 138015,
+      "sqlite_c11_count_batch_ms": null
+    },
+    "ait_rm_full": {
+      "tested_alerts": 27,
+      "active_alert_key_instances": 3,
+      "decode_bound_violations": 0,
+      "max_K_per_alert_key": 3,
+      "max_B_per_alert_key": 95,
+      "max_Bov_per_alert_key": 94,
+      "total_block_visits": 285,
+      "decodable_k3_blocks": 186,
+      "sum_transitions": {
+        "delta_owner": 12,
+        "delta_f": 18,
+        "delta_b": 18,
+        "cancelled_membership_ticks": 0
+      },
+      "sum_decoded_blocks": {
+        "owner": 9,
+        "pair_count_delta_f": 9,
+        "full_set_delta_b": 9
+      },
+      "total_pairs_Z": 138015,
+      "sqlite_c11_count_batch_ms": null
+    },
+    "nezha": {
+      "tested_alerts": 256,
+      "active_alert_key_instances": 256,
+      "decode_bound_violations": 0,
+      "max_K_per_alert_key": 7,
+      "max_B_per_alert_key": 35,
+      "max_Bov_per_alert_key": 0,
+      "total_block_visits": 1737,
+      "decodable_k3_blocks": 1735,
+      "sum_transitions": {
+        "delta_owner": 1670,
+        "delta_f": 2828,
+        "delta_b": 2828,
+        "cancelled_membership_ticks": 0
+      },
+      "sum_decoded_blocks": {
+        "owner": 888,
+        "pair_count_delta_f": 1173,
+        "full_set_delta_b": 1173
+      },
+      "total_pairs_Z": 47467080,
+      "sqlite_c11_count_batch_ms": {
+        "always_decode_ms": 1.523,
+        "delta_b_ms": 1.11,
+        "delta_f_ms": 1.109
+      }
+    }
+  }
+}
